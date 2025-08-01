@@ -1,0 +1,25 @@
+<div class="menu">
+    <button mat-button (click)="openMenu()">OpenMenu</button>
+    <app-search></app-search>
+    <div>
+        <button mat-button (click)="openDialogLogin()">Launch dialog</button>
+        <button mat-button (click)="openDialogRegister()">Registrarse</button>
+        <button mat-button (click)="openDialogRegister2()">Registrarse</button>
+    
+        <button mat-button [matMenuTriggerFor]="shop">Soporte</button>
+        <mat-menu #shop="matMenu" xPosition="before">
+        <a routerLink="/shop">Shop</a>
+        <button mat-menu-item>Item 2</button>
+        </mat-menu>
+    
+    
+        <button mat-button [matMenuTriggerFor]="afterMenu">Divisa</button>
+        <mat-menu #afterMenu="matMenu" xPosition="after">
+        <button mat-menu-item>Bolivar</button>
+        <button mat-menu-item>Peso Colombiano</button>
+        <button mat-menu-item>Dolares</button>
+        </mat-menu>
+    </div>
+</div>
+
+

@@ -1,0 +1,18 @@
+<form class="example-form" style="width: 100%;">
+    <mat-form-field class="example-full-width"style="width: 100%;">
+      <mat-label>Buscar</mat-label>
+      <input type="text" matInput [formControl]="busquedaFormControl" [errorStateMatcher]="matcher" (keyup)="aplicarFiltroTabla($event)" #input>
+      @if (busquedaFormControl.hasError('text') && !busquedaFormControl.hasError('required')) {
+        <mat-error>Ingrese parametros validos</mat-error>
+      }
+      @if (busquedaFormControl.hasError('required')) {
+        <mat-error>Parametros <strong>requeridos</strong></mat-error>
+      }
+    </mat-form-field>
+</form>
+@if(busqueda){
+    @for(product of filtrados; track product){
+      <!----------<app-product-card class="block" [product]="product" (addToCart)="addToCart($event)" />-------->
+      <app-result-search  class="block" [product]="product" (addToCart)="addToCart($event)" />
+    }
+}

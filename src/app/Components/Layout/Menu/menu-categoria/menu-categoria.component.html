@@ -1,0 +1,25 @@
+<div style="display: flex;">
+    <form [formGroup]="formCategory" style="width: 300px;">
+      <mat-selection-list #categoryList [formControl]="categoryControl" name="category" [multiple]="false">
+        @for (category of categorias; track category) {
+          <mat-list-option [value]="category.idCategoria" (click)="subCategoria(category.idCategoria)">{{category.nombre}}
+          </mat-list-option>
+          <!-----@if (categoryControl.value ? categoryControl.value[0] : 'None') {
+            <p>Welcome back, Friend!</p>
+          }--->
+        }
+      </mat-selection-list>
+    </form> 
+    <p style="width: 300px;">
+      Option selected: {{categoryControl.value ? categoryControl.value[0] : 'None'}} 
+    @if(categoryControl.value){
+      @for (subCategorias of subCategorias; track subCategorias) {
+        <p (click)="seleccionado(subCategorias.idsubCategoria)" >
+          <button mat-fab extended>
+          {{subCategorias.nombre}}
+        </button></p>
+
+      }
+    }
+   </p>
+</div>

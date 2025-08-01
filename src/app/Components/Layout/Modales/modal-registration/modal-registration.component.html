@@ -1,0 +1,375 @@
+<!------------------<h2 mat-dialog-title>{{ !mostrarRecuperacion ? 'Iniciar Sesión' : 'Recuperar Contraseña' }}</h2>
+
+<mat-dialog-content>
+  <form *ngIf="!mostrarRecuperacion" [formGroup]="formularioLogin" (ngSubmit)="iniciarSesion()">
+    <div class="form-container">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Correo electrónico</mat-label>
+        <input matInput formControlName="correo" type="email" placeholder="ejemplo@correo.com">
+        <mat-icon matPrefix class="icon-prefix">email</mat-icon>
+        <mat-error *ngIf="formularioLogin.get('correo')?.hasError('required')">
+          El correo es requerido
+        </mat-error>
+        <mat-error *ngIf="formularioLogin.get('correo')?.hasError('email')">
+          Ingrese un correo válido
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Contraseña</mat-label>
+        <input matInput formControlName="clave" [type]="ocultarPassword ? 'password' : 'text'">
+        <mat-icon matPrefix class="icon-prefix">lock</mat-icon>
+        <button mat-icon-button matSuffix type="button" (click)="ocultarPassword = !ocultarPassword">
+          <mat-icon>{{ocultarPassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+        </button>
+        <mat-error *ngIf="formularioLogin.get('clave')?.hasError('required')">
+          La contraseña es requerida
+        </mat-error>
+      </mat-form-field>
+
+      <div class="action-links">
+        <button mat-button type="button" (click)="mostrarRecuperacion = true">
+          ¿Olvidaste tu contraseña?
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <mat-stepper *ngIf="mostrarRecuperacion" linear #stepper>
+    <mat-step [stepControl]="formularioRecuperacion">
+      <ng-template matStepLabel>Validar datos</ng-template>
+      <form [formGroup]="formularioRecuperacion">
+        <div class="form-container">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Cédula de identidad</mat-label>
+            <input matInput formControlName="cedula" placeholder="Ingrese su cédula">
+            <mat-icon matPrefix class="icon-prefix">badge</mat-icon>
+            <mat-error *ngIf="formularioRecuperacion.get('cedula')?.hasError('required')">
+              La cédula es requerida
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Correo electrónico</mat-label>
+            <input matInput formControlName="correo" type="email" placeholder="ejemplo@correo.com">
+            <mat-icon matPrefix class="icon-prefix">email</mat-icon>
+            <mat-error *ngIf="formularioRecuperacion.get('correo')?.hasError('required')">
+              El correo es requerido
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Confirmar teléfono (*****6789)</mat-label>
+            <input matInput formControlName="telefono" placeholder="Ingrese los últimos 4 dígitos">
+            <mat-icon matPrefix class="icon-prefix">phone</mat-icon>
+            <mat-error *ngIf="formularioRecuperacion.get('telefono')?.hasError('required')">
+              El teléfono es requerido
+            </mat-error>
+          </mat-form-field>
+
+          <button mat-raised-button color="primary" (click)="validarDatosRecuperacion()" 
+                  [disabled]="formularioRecuperacion.invalid || mostrarLoading">
+            Validar datos
+          </button>
+        </div>
+      </form>
+    </mat-step>
+
+    <mat-step [stepControl]="formularioNuevaPassword">
+      <ng-template matStepLabel>Nueva contraseña</ng-template>
+      <form [formGroup]="formularioNuevaPassword">
+        <div class="form-container">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Nueva contraseña</mat-label>
+            <input matInput formControlName="nuevaPassword" 
+                   [type]="ocultarNuevaPassword ? 'password' : 'text'">
+            <mat-icon matPrefix class="icon-prefix">lock</mat-icon>
+            <button mat-icon-button matSuffix type="button" 
+                    (click)="ocultarNuevaPassword = !ocultarNuevaPassword">
+              <mat-icon>{{ocultarNuevaPassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+            </button>
+            <mat-error *ngIf="formularioNuevaPassword.get('nuevaPassword')?.hasError('required')">
+              La nueva contraseña es requerida
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Confirmar contraseña</mat-label>
+            <input matInput formControlName="confirmarPassword" 
+                   [type]="ocultarConfirmarPassword ? 'password' : 'text'">
+            <mat-icon matPrefix class="icon-prefix">lock</mat-icon>
+            <button mat-icon-button matSuffix type="button" 
+                    (click)="ocultarConfirmarPassword = !ocultarConfirmarPassword">
+              <mat-icon>{{ocultarConfirmarPassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+            </button>
+            <mat-error *ngIf="formularioNuevaPassword.hasError('notSame')">
+              Las contraseñas no coinciden
+            </mat-error>
+          </mat-form-field>
+
+          <button mat-raised-button color="primary" (click)="cambiarPassword()" 
+                  [disabled]="formularioNuevaPassword.invalid || mostrarLoading">
+            Cambiar contraseña
+          </button>
+        </div>
+      </form>
+    </mat-step>
+  </mat-stepper>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button 
+          (click)="mostrarRecuperacion ? (mostrarRecuperacion = false) : modalActual.close()" 
+          [disabled]="mostrarLoading">
+    {{ mostrarRecuperacion ? 'Volver' : 'Cancelar' }}
+  </button>
+  <button *ngIf="!mostrarRecuperacion" 
+          mat-raised-button 
+          color="primary"
+          (click)="iniciarSesion()"
+          [disabled]="formularioLogin.invalid || mostrarLoading">
+    <mat-spinner diameter="20" class="button-spinner" *ngIf="mostrarLoading"></mat-spinner>
+    <span>Iniciar Sesión</span>
+  </button>
+</mat-dialog-actions>------>
+<mat-dialog-content>
+   
+    <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()">
+      <mat-stepper linear #stepper>
+        <!-- Personal Information Step -->
+        <mat-step>
+          <ng-template matStepLabel>Información Personal</ng-template>
+          <div class="form-container">
+          <!--
+            <ul>
+                <li *ngFor="let barrio of barrios">{{ barrio.nombre }}</li>
+              </ul>----->
+             <!-- 
+              <ul>
+                <li *ngFor="let sector of sectores">{{ sector.nombre }}</li>
+              </ul>-->
+
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Nombre</mat-label>
+              <input matInput formControlName="nombre">
+              <mat-error *ngIf="registrationForm.get('nombre')?.hasError('required')">
+                El nombre es requerido
+              </mat-error>
+            </mat-form-field>
+  
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Apellido</mat-label>
+              <input matInput formControlName="apellido">
+              <mat-error *ngIf="registrationForm.get('apellido')?.hasError('required')">
+                El apellido es requerido
+              </mat-error>
+            </mat-form-field>
+  
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Tipo de Identificación</mat-label>
+              <mat-select formControlName="tipoIdentificacion">
+                <mat-option value="DNI">DNI</mat-option>
+                <mat-option value="Pasaporte">Pasaporte</mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Tipo de Persona</mat-label>
+              <mat-select formControlName="idTipoPersona">
+                <mat-option *ngFor="let tipoPersona of tipoPersonas" [value]="tipoPersona.idTipoPersona">
+                  {{tipoPersona.nombre}}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+  
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Número de Identificación</mat-label>
+              <input matInput formControlName="identificacion">
+            </mat-form-field>
+  
+            <div class="button-container">
+              <button mat-button matStepperNext>Siguiente</button>
+            </div>
+          </div>
+        </mat-step>
+  
+        <!-- Contact Information Step -->
+        <mat-step>
+          <ng-template matStepLabel>Información de Contacto</ng-template>
+          <div class="form-container">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Correo electrónico</mat-label>
+              <input matInput type="email" formControlName="correo">
+              <mat-error *ngIf="registrationForm.get('correo')?.hasError('email')">
+                Ingrese un correo válido
+              </mat-error>
+            </mat-form-field>
+  
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Celular</mat-label>
+              <input matInput formControlName="celular">
+            </mat-form-field>
+  
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>WhatsApp</mat-label>
+              <input matInput formControlName="whatsapp">
+            </mat-form-field>
+  
+            <div class="button-container">
+              <button mat-button matStepperPrevious>Anterior</button>
+              <button mat-button matStepperNext>Siguiente</button>
+            </div>
+          </div>
+        </mat-step>
+  
+        <!-- 
+        <mat-step>
+          <ng-template matStepLabel>Información Organizacional</ng-template>
+          <div class="form-container">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Nombre de la Organización</mat-label>
+              <input matInput formControlName="nombreOrganizacion">
+            </mat-form-field>
+  
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Razón Social</mat-label>
+              <input matInput formControlName="razonSocial">
+            </mat-form-field>
+  
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>NIT</mat-label>
+              <input matInput formControlName="nit">
+            </mat-form-field>
+  
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>RUT</mat-label>
+              <input matInput formControlName="rut">
+            </mat-form-field>
+  
+            <div class="button-container">
+              <button mat-button matStepperPrevious>Anterior</button>
+              <button mat-button matStepperNext>Siguiente</button>
+            </div>
+          </div>
+        </mat-step>-------->
+
+        <mat-step>
+          <ng-template matStepLabel>Información Organizacional</ng-template>
+          <div class="form-container">
+            <div *ngIf="registrationForm.get('idTipoPersona')?.value === 2; else personaNatural">
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>Nombre de la Organización</mat-label>
+                <input matInput formControlName="nombreOrganizacion">
+              </mat-form-field>
+        
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>Razón Social</mat-label>
+                <input matInput formControlName="razonSocial">
+              </mat-form-field>
+        
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>NIT</mat-label>
+                <input matInput formControlName="nit">
+              </mat-form-field>
+        
+              <mat-form-field appearance="outline" class="w-100">
+                <mat-label>RUT</mat-label>
+                <input matInput formControlName="rut">
+              </mat-form-field>
+            </div>
+        
+            <ng-template #personaNatural>
+              <p class="mat-body-1">No se requiere información organizacional para persona natural.</p>
+            </ng-template>
+        
+            <div class="button-container">
+              <button mat-button matStepperPrevious>Anterior</button>
+              <button mat-button matStepperNext>Siguiente</button>
+            </div>
+          </div>
+        </mat-step>
+  
+        <!-- Addresses Step -->
+        <mat-step>
+          <ng-template matStepLabel>Domicilios</ng-template>
+          <div class="form-container">
+            <div formArrayName="domicilios">
+              <div *ngFor="let domicilio of domiciliosArray.controls; let i=index" [formGroupName]="i" class="domicilio-container">
+                <h3>Domicilio {{i + 1}}</h3>
+                
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Nombre</mat-label>
+                  <input matInput formControlName="nombre">
+                </mat-form-field>
+  
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Dirección</mat-label>
+                  <input matInput formControlName="direccion">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="w-100">
+                    <mat-label>Barrio</mat-label>
+                    <mat-select formControlName="idBarrio">
+                      <mat-option *ngFor="let barrio of barrios" [value]="barrio.idBarrio">
+                        {{barrio.nombre}}
+                      </mat-option>
+                    </mat-select>
+                    <mat-error *ngIf="domicilio.get('idBarrio')?.hasError('required')">
+                      El barrio es requerido
+                    </mat-error>
+                  </mat-form-field>
+                
+                  <mat-form-field appearance="outline" class="w-100">
+                    <mat-label>Sector</mat-label>
+                    <mat-select formControlName="idSector">
+                      <mat-option *ngFor="let sector of sectores" [value]="sector.idSector">
+                        {{sector.nombre}}
+                      </mat-option>
+                    </mat-select>
+                    <mat-error *ngIf="domicilio.get('idSector')?.hasError('required')">
+                      El sector es requerido
+                    </mat-error>
+                  </mat-form-field>
+  
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Recibe</mat-label>
+                  <input matInput formControlName="recibe">
+                </mat-form-field>
+  
+                <button mat-mini-fab color="warn" (click)="removeDomicilio(i)" class="remove-button">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+            </div>
+  
+            <button mat-raised-button color="primary" (click)="addDomicilio()" type="button">
+              <mat-icon>add</mat-icon> Agregar Domicilio
+            </button>
+  
+            <div class="button-container">
+              <button mat-button matStepperPrevious>Anterior</button>
+            </div>
+          </div>
+        </mat-step>
+      </mat-stepper>
+    </form>
+    
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button 
+            (click)="closeDialog()" 
+            [disabled]="mostrarLoading">Cerrar
+    </button>
+  <!---------<button mat-raised-button color="primary" type="submit" [disabled]="registrationForm.invalid || mostrarLoading">------>
+    <button mat-raised-button color="primary" type="submit" >
+      <mat-spinner diameter="20" *ngIf="mostrarLoading"></mat-spinner>
+      <span>Registrar</span>
+    </button>
+
+    <button mat-button 
+            (click)="createUser()">
+            Resgitrar console
+    </button>
+    <a [routerLink]="['/thanks-register']">HI</a>
+    <button (click)="goToThanks()">Click</button>
+  </mat-dialog-actions>

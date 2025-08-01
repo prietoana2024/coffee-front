@@ -1,0 +1,52 @@
+<mat-drawer-container class="example-container" autosize style="height: 800px;">
+    <mat-drawer #drawer class="example-sidenav" mode="side" style="width: 40%;">
+        <p>CATEGORIAS</p>
+      <!---------- <form [formGroup]="form">
+          <mat-selection-list #shoesList [formControl]="shoesControl" name="shoes" [multiple]="false">
+            @for (shoe of shoes; track shoe) {
+              <mat-list-option [value]="shoe.value">{{shoe.name}}</mat-list-option>
+            }
+          </mat-selection-list>
+          <p>
+             Option selected: {{shoesControl.value ? shoesControl.value[0] : 'None'}} 
+          </p>
+        </form> --->
+        <div style="display: flex;">
+          <form [formGroup]="formCategory" style="width: 300px;">
+            <mat-selection-list #categoryList [formControl]="categoryControl" name="category" [multiple]="false">
+              @for (category of categorias; track category) {
+                <mat-list-option [value]="category.idCategoria" (click)="subCategoria(category.idCategoria)">{{category.nombre}}
+                </mat-list-option>
+                <!-----@if (categoryControl.value ? categoryControl.value[0] : 'None') {
+                  <p>Welcome back, Friend!</p>
+                }--->
+              }
+            </mat-selection-list>
+          </form> 
+          <p style="width: 300px;">
+            Option selected: {{categoryControl.value ? categoryControl.value[0] : 'None'}} 
+          @if(categoryControl.value){
+            @for (subCategorias of subCategorias; track subCategorias) {
+              <p (click)="seleccionado(subCategorias.idsubCategoria)">
+                <button mat-fab extended>
+                {{subCategorias.nombre}}
+              </button></p>
+
+            }
+          }
+         </p>
+        </div>
+       
+    </mat-drawer>
+  
+    <div class="example-sidenav-content" style="display: block;"> 
+      <button type="button" mat-button (click)="drawer.toggle()">
+        Toggle sidenav
+      </button>
+      @for(product of productos; track product){
+        <app-product-card class="block" [product]="product" (addToCart)="addToCart($event)" />
+       }
+     <!--- <app-shop  [subCategoria]="subCategorias.idsubCategoria"></app-shop>-->
+    </div>
+  
+  </mat-drawer-container>

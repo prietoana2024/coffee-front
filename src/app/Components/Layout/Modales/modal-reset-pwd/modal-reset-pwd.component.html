@@ -1,0 +1,55 @@
+<p>modal-reset-pwd works!</p>
+<form style="width: 100%;
+display: flex
+;
+flex-direction: column;
+flex-wrap: nowrap;
+align-content: space-around;
+justify-content: space-around;
+align-items: center;">
+    <mat-form-field >
+      <mat-label>Email</mat-label>
+      <input type="email" matInput [formControl]="emailFormControl" [errorStateMatcher]="matcher"
+             placeholder="Ex. pat@example.com">
+      <mat-hint>Errors appear instantly!</mat-hint>
+      @if (emailFormControl.hasError('email') && !emailFormControl.hasError('required')) {
+        <mat-error>Please enter a valid email address</mat-error>
+      }
+      @if (emailFormControl.hasError('required')) {
+        <mat-error>Email is <strong>required</strong></mat-error>
+      }
+      <mat-icon matSuffix>email</mat-icon>
+    </mat-form-field>
+
+
+    <mat-form-field>
+        <mat-label>Phone number</mat-label>
+        <input type="number" matInput [formControl]="numberFormControl" [errorStateMatcher]="matcher"
+             placeholder="Ex. 04142451806">
+      <mat-hint>Errors appear instantly!</mat-hint>
+      @if (numberFormControl.hasError('number') && !numberFormControl.hasError('required')) {
+        <mat-error>Please enter a valid number</mat-error>
+      }
+      @if (numberFormControl.hasError('required')) {
+        <mat-error>Numero is <strong>required</strong></mat-error>
+      }
+        <mat-icon matSuffix>phone</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field >
+        <mat-label>Numero de Documento</mat-label>
+        <input type="number" matInput [formControl]="documentFormControl" [errorStateMatcher]="matcher"
+             placeholder="Ex. 26807653">
+      <mat-hint>Errors appear instantly!</mat-hint>
+      @if (documentFormControl.hasError('number') && !documentFormControl.hasError('required')) {
+        <mat-error>Please enter a valid number</mat-error>
+      }
+      @if (documentFormControl.hasError('required')) {
+        <mat-error>Numero is <strong>required</strong></mat-error>
+      }
+        <mat-icon matSuffix>login</mat-icon>
+    </mat-form-field>
+
+    <button mat-flat-button (click)="nextStep()">Validar</button>
+    <button mat-button mat-dialog-close>Volver</button>
+  </form>

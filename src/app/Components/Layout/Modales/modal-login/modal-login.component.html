@@ -1,0 +1,138 @@
+<h2 mat-dialog-title>{{ !mostrarRecuperacion ? 'Iniciar Sesión' : 'Recuperar Contraseña' }}</h2>
+
+<mat-dialog-content>
+  <!-- Formulario de Login -->
+  <form *ngIf="!mostrarRecuperacion" [formGroup]="formularioLogin" (ngSubmit)="iniciarSesion()">
+    <div class="form-container">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Correo electrónico</mat-label>
+        <input matInput formControlName="correo" type="email" placeholder="ejemplo@correo.com">
+        <mat-icon matPrefix class="icon-prefix">email</mat-icon>
+        <mat-error *ngIf="formularioLogin.get('correo')?.hasError('required')">
+          El correo es requerido
+        </mat-error>
+        <mat-error *ngIf="formularioLogin.get('correo')?.hasError('email')">
+          Ingrese un correo válido
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label>Contraseña</mat-label>
+        <input matInput formControlName="clave" [type]="ocultarPassword ? 'password' : 'text'">
+        <mat-icon matPrefix class="icon-prefix">lock</mat-icon>
+        <button mat-icon-button matSuffix type="button" (click)="ocultarPassword = !ocultarPassword">
+          <mat-icon>{{ocultarPassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+        </button>
+        <mat-error *ngIf="formularioLogin.get('clave')?.hasError('required')">
+          La contraseña es requerida
+        </mat-error>
+      </mat-form-field>
+
+      <div class="action-links">
+        <button mat-button type="button" (click)="mostrarRecuperacion = true">
+          ¿Olvidaste tu contraseña?
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <!-- Formulario de Recuperación -->
+  <mat-stepper *ngIf="mostrarRecuperacion" linear #stepper>
+    <!-- Paso 1: Validación de datos -->
+    <mat-step [stepControl]="formularioRecuperacion">
+      <ng-template matStepLabel>Validar datos</ng-template>
+      <form [formGroup]="formularioRecuperacion">
+        <div class="form-container">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Cédula de identidad</mat-label>
+            <input matInput formControlName="cedula" placeholder="Ingrese su cédula">
+            <mat-icon matPrefix class="icon-prefix">badge</mat-icon>
+            <mat-error *ngIf="formularioRecuperacion.get('cedula')?.hasError('required')">
+              La cédula es requerida
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Correo electrónico</mat-label>
+            <input matInput formControlName="correo" type="email" placeholder="ejemplo@correo.com">
+            <mat-icon matPrefix class="icon-prefix">email</mat-icon>
+            <mat-error *ngIf="formularioRecuperacion.get('correo')?.hasError('required')">
+              El correo es requerido
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Confirmar teléfono (*****6789)</mat-label>
+            <input matInput formControlName="telefono" placeholder="Ingrese los últimos 4 dígitos">
+            <mat-icon matPrefix class="icon-prefix">phone</mat-icon>
+            <mat-error *ngIf="formularioRecuperacion.get('telefono')?.hasError('required')">
+              El teléfono es requerido
+            </mat-error>
+          </mat-form-field>
+
+          <button mat-raised-button color="primary" (click)="validarDatosRecuperacion()" 
+                  [disabled]="formularioRecuperacion.invalid || mostrarLoading">
+            Validar datos
+          </button>
+        </div>
+      </form>
+    </mat-step>
+
+    <!-- Paso 2: Nueva contraseña -->
+    <mat-step [stepControl]="formularioNuevaPassword">
+      <ng-template matStepLabel>Nueva contraseña</ng-template>
+      <form [formGroup]="formularioNuevaPassword">
+        <div class="form-container">
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Nueva contraseña</mat-label>
+            <input matInput formControlName="nuevaPassword" 
+                   [type]="ocultarNuevaPassword ? 'password' : 'text'">
+            <mat-icon matPrefix class="icon-prefix">lock</mat-icon>
+            <button mat-icon-button matSuffix type="button" 
+                    (click)="ocultarNuevaPassword = !ocultarNuevaPassword">
+              <mat-icon>{{ocultarNuevaPassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+            </button>
+            <mat-error *ngIf="formularioNuevaPassword.get('nuevaPassword')?.hasError('required')">
+              La nueva contraseña es requerida
+            </mat-error>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="w-100">
+            <mat-label>Confirmar contraseña</mat-label>
+            <input matInput formControlName="confirmarPassword" 
+                   [type]="ocultarConfirmarPassword ? 'password' : 'text'">
+            <mat-icon matPrefix class="icon-prefix">lock</mat-icon>
+            <button mat-icon-button matSuffix type="button" 
+                    (click)="ocultarConfirmarPassword = !ocultarConfirmarPassword">
+              <mat-icon>{{ocultarConfirmarPassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+            </button>
+            <mat-error *ngIf="formularioNuevaPassword.hasError('notSame')">
+              Las contraseñas no coinciden
+            </mat-error>
+          </mat-form-field>
+
+          <button mat-raised-button color="primary" (click)="cambiarPassword()" 
+                  [disabled]="formularioNuevaPassword.invalid || mostrarLoading">
+            Cambiar contraseña
+          </button>
+        </div>
+      </form>
+    </mat-step>
+  </mat-stepper>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button 
+          (click)="mostrarRecuperacion ? (mostrarRecuperacion = false) : modalActual.close()" 
+          [disabled]="mostrarLoading">
+    {{ mostrarRecuperacion ? 'Volver' : 'Cancelar' }}
+  </button>
+  <button *ngIf="!mostrarRecuperacion" 
+          mat-raised-button 
+          color="primary"
+          (click)="iniciarSesion()"
+          [disabled]="formularioLogin.invalid || mostrarLoading">
+    <mat-spinner diameter="20" class="button-spinner" *ngIf="mostrarLoading"></mat-spinner>
+    <span>Iniciar Sesión</span>
+  </button>
+</mat-dialog-actions>

@@ -1,0 +1,54 @@
+<app-search/>
+<p>empieza shop</p>
+<div style="display: flex;">
+        @for(product of productos; track product){
+              <mat-card class="example-card" appearance="outlined">
+                    <mat-card-header>
+                    <div mat-card-avatar class="example-header-image"></div>
+                    <mat-card-title><p>{{product.nombre}}</p></mat-card-title>
+                    <mat-card-subtitle><p>{{product.descripcionCorta}}</p></mat-card-subtitle>
+                    </mat-card-header>
+                    <img mat-card-image src="https://material.angular.io/assets/img/examples/shiba2.jpg" alt="Photo of a Shiba Inu">
+                    <mat-card-content>
+                    <p>
+                        The Shiba Inu is the smallest of the six original and distinct spitz breeds of dog from Japan.
+                        A small, agile dog that copes very well with mountainous terrain, the Shiba Inu was originally
+                        bred for hunting.
+                    </p>
+                    </mat-card-content>
+                    <mat-card-actions>
+                  <button mat-button>LIKE</button>
+                  <button mat-button>SHARE</button>
+                </mat-card-actions>
+              </mat-card>
+              
+            <!-------  <app-products-card class="block" [product]="product" (addToCart)="addToCart($event)" />---->
+         }
+    </div>
+    <!------------------SEGUNDA CAJA DE CARDS-->
+    
+    <mat-paginator [length]=length
+                  [pageSize]=pageSize
+                  [pageSizeOptions]=pageSizeOptions
+                  aria-label="Select page">
+    </mat-paginator>
+    <!-------------
+    <mat-card style="text-align: center;background: transparent;">
+        <div style="justify-content: center;text-align: center;color: #fff;">
+          <pagination-controls (pageChange)="p = $event" class="pagination"
+            style="color:#fff;padding-left: 40%;"></pagination-controls>
+        </div>
+        <mat-card-content>
+          <div class="row" style="align-content: center;
+              text-align: center;
+              justify-content: space-evenly;">
+            <div *ngFor="let item of productos | paginate: { itemsPerPage: itemsPerPage, currentPage: p };"
+              class="card col-12 m-3 p-0 boxUsuariosActivos">
+    
+            </div>
+          </div>
+      
+        </mat-card-content>
+      </mat-card>
+      
+     ------------------------------------->
