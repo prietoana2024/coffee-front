@@ -1,0 +1,462 @@
+<!--<div class="precio-cafe-container" style="width: 522px;padding: 52px;height: 890px;">
+
+  <div class="cafe-header">
+    <img src="https://astr.astridprietoarquitecta.com/logo.png" alt="Logo">
+    <div class="fecha-container">
+      <div class="fecha-box dia">{{ getCurrentDay() }}</div>
+      <div class="fecha-box mes">{{ getCurrentMonth() }}</div>
+      <div class="fecha-box ano">{{ getCurrentYear() }}</div>
+    </div>
+  </div>
+
+  <div class="precios-lista">
+    <div 
+     
+      *ngFor="let factory of factorys1; trackBy: trackByFn"
+      class="precio-item"
+      [class.precio-destacado]="isDestacado(factory)">
+      
+      <div class="precio-label">
+        {{ factory.description.toUpperCase() }}
+      </div>
+      
+      <div class="precio-valor">
+        ${{ formatCurrency(factory.value) }}
+      </div>
+      
+      <div class="precio-cambio" *ngIf="getTendencia(factory)">
+        <span class="cambio-icon" [class]="getTendenciaClass(factory)">
+          {{ getTendenciaIcon(factory) }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sin-datos" *ngIf="factorys1.length === 0 && !isLoading">
+    <div class="sin-datos-icon">📊</div>
+    <p class="sin-datos-text">No hay precios disponibles</p>
+    <small>Los precios se actualizarán pronto</small>
+  </div>
+
+  <div class="loading-precios" *ngIf="isLoading">
+    <div class="loading-spinner"></div>
+    <p>Cargando precios...</p>
+  </div>
+
+  <div class="info-footer">
+    <small class="update-time">
+      Última actualización: {{ getLastUpdate() }}
+    </small>
+  </div>
+</div>
+
+<style>
+.precio-cafe-container {
+  background: linear-gradient(135deg, #2d7d32 0%, #388e3c 50%, #43a047 100%);
+  color: white;
+  border-radius: 16px;
+  padding: 24px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(45, 125, 50, 0.3);
+}
+
+.precio-cafe-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100px;
+  height: 100px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  transform: translate(30%, -30%);
+}
+
+/* ===== HEADER ===== */
+.cafe-header {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.titulo-principal {
+  margin: 0 0 20px 0;
+  font-weight: 300;
+  line-height: 1.1;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.precio-text {
+  font-size: 2.8rem;
+  font-weight: 300;
+  display: block;
+}
+
+.del-text {
+  font-size: 1.8rem;
+  font-weight: 300;
+  color: #a5d6a7;
+  display: inline;
+  margin: 0 8px;
+}
+
+.cafe-text {
+  font-size: 3.2rem;
+  font-weight: 700;
+  color: #ffeb3b;
+  display: inline;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* ===== FECHA ===== */
+.fecha-container {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.fecha-box {
+  border: 3px solid #fff;
+  padding: 18px 16px;
+  font-weight: 700;
+  font-size: 53px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.fecha-box:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.fecha-box.dia {
+  min-width: 50px;
+}
+
+.fecha-box.mes {
+  min-width: 80px;
+}
+
+.fecha-box.ano {
+  min-width: 80px;
+}
+
+/* ===== LISTA DE PRECIOS ===== */
+.precios-lista {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.precio-item {
+  border-radius: 12px;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.precio-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: #ffeb3b;
+  transform: scaleY(0);
+  transition: transform 0.3s ease;
+}
+
+.precio-item:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateX(8px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.precio-item:hover::before {
+  transform: scaleY(1);
+}
+
+.precio-destacado {
+  background: rgba(255, 235, 59, 0.2);
+  border-color: rgba(255, 235, 59, 0.4);
+  box-shadow: 0 4px 20px rgba(255, 235, 59, 0.3);
+}
+
+.precio-label {
+  font-size: 21px;
+  font-family:'Poppins', Courier, monospace;
+  font-weight: 600;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+  color: #e8f5e8;
+  text-transform: uppercase;
+}
+
+.precio-valor {
+  font-size: 70px;
+  font-weight: 700;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  font-family: 'Roboto Mono', monospace;
+}
+
+.precio-cambio {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  font-size: 1.2rem;
+}
+
+.cambio-icon.positivo {
+  color: #4caf50;
+}
+
+.cambio-icon.negativo {
+  color: #f44336;
+}
+
+.cambio-icon.neutral {
+  color: #ff9800;
+}
+
+/* ===== ESTADOS ESPECIALES ===== */
+.sin-datos {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.sin-datos-icon {
+  font-size: 4rem;
+  margin-bottom: 16px;
+  opacity: 0.7;
+}
+
+.sin-datos-text {
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin: 0 0 8px 0;
+  color: #e8f5e8;
+}
+
+.sin-datos small {
+  color: #a5d6a7;
+  font-size: 0.9rem;
+}
+
+.loading-precios {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-top: 4px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* ===== FOOTER ===== */
+.info-footer {
+  margin-top: 20px;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 16px;
+}
+
+.update-time {
+  color: #a5d6a7;
+  font-size: 0.8rem;
+  font-style: italic;
+}
+
+/* ===== SCROLLBAR PERSONALIZADO ===== */
+.precios-lista::-webkit-scrollbar {
+  width: 6px;
+}
+
+.precios-lista::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+}
+
+.precios-lista::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+}
+
+.precios-lista::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .precio-text {
+    font-size: 2.2rem;
+  }
+  
+  .cafe-text {
+    font-size: 2.6rem;
+  }
+  
+  .del-text {
+    font-size: 1.4rem;
+  }
+  
+  .fecha-container {
+    gap: 6px;
+  }
+  
+  .fecha-box {
+    padding: 6px 12px;
+    font-size: 1rem;
+  }
+  
+  .precio-valor {
+    font-size: 1.8rem;
+  }
+  
+  .precio-cafe-container {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .precio-text {
+    font-size: 1.8rem;
+  }
+  
+  .cafe-text {
+    font-size: 2.2rem;
+  }
+  
+  .del-text {
+    font-size: 1.2rem;
+  }
+  
+  .precio-valor {
+    font-size: 1.6rem;
+  }
+  
+  .precio-item {
+    padding: 16px;
+  }
+}
+
+/* ===== ANIMACIONES ===== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.precio-item {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.precio-item:nth-child(1) { animation-delay: 0.1s; }
+.precio-item:nth-child(2) { animation-delay: 0.2s; }
+.precio-item:nth-child(3) { animation-delay: 0.3s; }
+.precio-item:nth-child(4) { animation-delay: 0.4s; }
+.precio-item:nth-child(5) { animation-delay: 0.5s; }
+
+/* ===== EFECTOS HOVER ESPECIALES ===== */
+.precio-cafe-container:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 48px rgba(45, 125, 50, 0.4);
+}
+
+/* ===== MODO ACCESIBILIDAD ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+</style>-->
+<div class="precio-cafe-container">
+  <!-- Header del precio del café -->
+  <div class="cafe-header">
+    <img class="logo" src="https://astr.astridprietoarquitecta.com/logo.png" alt="Logo">
+    <!-- Fecha actual -->
+    <div class="fecha-container">
+      <div class="fecha-box dia">{{ getCurrentDay() }}</div>
+      <div class="fecha-box mes">{{ getCurrentMonth() }}</div>
+      <div class="fecha-box ano">{{ getCurrentYear() }}</div>
+    </div>
+  </div>
+
+  <!-- Lista de precios -->
+  <div class="precios-lista">
+    <div 
+      *ngFor="let factory of factorys1; trackBy: trackByFn"
+      class="precio-item"
+      [style.height]="getPrecioItemHeight()">
+      
+      <div class="precio-label"
+           [style.font-size]="getPrecioLabelFontSize()">
+        {{ factory.description.toUpperCase() }}
+      </div>
+      
+      <div class="precio-valor"
+           [style.font-size]="getPrecioValorFontSize()">
+        ${{ formatCurrency(factory.value) }}
+      </div>
+      
+      <!-- Indicador de cambio (opcional) -->
+      <div class="precio-cambio" *ngIf="getTendencia(factory)">
+        <span class="cambio-icon" [class]="getTendenciaClass(factory)">
+          {{ getTendenciaIcon(factory) }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Estado sin datos -->
+  <div class="sin-datos" *ngIf="factorys1.length === 0 && !isLoading">
+    <div class="sin-datos-icon">📊</div>
+    <p class="sin-datos-text">No hay precios disponibles</p>
+    <small>Los precios se actualizarán pronto</small>
+  </div>
+
+  <!-- Loading state -->
+  <div class="loading-precios" *ngIf="isLoading">
+    <div class="loading-spinner"></div>
+    <p>Cargando precios...</p>
+  </div>
+</div>

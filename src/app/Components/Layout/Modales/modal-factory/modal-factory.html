@@ -1,0 +1,60 @@
+<h2 mat-dialog-title>{{tituloAccion}} Factor a {{obtenerNombreCategoria()}}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="formularioUsuario">
+    <mat-grid-list cols="1" rowHeight="80px">
+      
+      <mat-grid-tile>
+        <mat-form-field appearance="outline">
+          <mat-label>Descripción</mat-label>
+          <input matInput autocomplete="off" formControlName="description">
+          <mat-icon matSuffix>description</mat-icon>
+        </mat-form-field>
+      </mat-grid-tile>
+
+      <mat-grid-tile>
+        <mat-form-field appearance="outline">
+          <mat-label>Referencia</mat-label>
+          <input matInput autocomplete="off" formControlName="reference" />
+          <mat-icon matSuffix>tag</mat-icon>
+        </mat-form-field>
+      </mat-grid-tile>
+
+      <mat-grid-tile>
+        <mat-form-field appearance="outline">
+          <mat-label>Valor</mat-label>
+          <input matInput autocomplete="off" formControlName="value" type="number" />
+          <mat-icon matSuffix>attach_money</mat-icon>
+        </mat-form-field>
+      </mat-grid-tile>
+
+      <mat-grid-tile>
+        <mat-form-field appearance="outline">
+          <mat-label>Fecha vigencia</mat-label>
+          <input matInput autocomplete="off" formControlName="dateCreated" type="date" />
+          <mat-icon matSuffix>date_range</mat-icon>
+        </mat-form-field>
+      </mat-grid-tile>
+      
+      <!-- Mostrar información de la categoría -->
+      <mat-grid-tile>
+        <div style="width: 100%; display: flex; align-items: center;">
+          <mat-icon style="margin-right: 8px; color: #666;">category</mat-icon>
+          <span style="color: #666;">Categoría: <strong>{{obtenerNombreCategoria()}}</strong></span>
+        </div>
+      </mat-grid-tile>
+
+    </mat-grid-list>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-raised-button mat-dialog-close color="warn">Volver</button>
+  <button 
+    mat-raised-button 
+    color="primary" 
+    [disabled]="formularioUsuario.invalid" 
+    (click)="guardarEditar_Usuario()">
+    {{botonAccion}}
+  </button>
+</mat-dialog-actions>

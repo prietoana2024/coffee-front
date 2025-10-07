@@ -1,0 +1,167 @@
+/* Actualizaciones específicas para trabajar con métodos dinámicos */
+
+/* Remover el clamp de precio-valor ya que ahora es dinámico */
+.logo{
+  width: 421px;
+  height: 122px;
+}
+
+.precio-valor {
+  /* font-size será controlado por [style.font-size] en el template */
+  font-weight: 700;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  line-height: 0.9;
+  /* Asegurar que el texto no se desborde */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fecha-container {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px; /* Reducido */
+}
+
+.fecha-box {
+  border: 3px solid #fff;
+  padding: 12px 10px; /* Reducido el padding */
+  font-weight: 700;
+  font-size: 32px; /* Reducido el tamaño de fuente */
+  text-align: center;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.fecha-box:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.fecha-box.dia {
+  min-width: 50px;
+  color: #fff;
+}
+
+.fecha-box.mes {
+  min-width: 60px; /* Reducido */
+  color: #fff;
+}
+
+.fecha-box.ano {
+  min-width: 70px; /* Reducido */
+  color: #fff;
+}
+/* Remover el clamp de precio-label ya que ahora es dinámico */
+.precio-label {
+  /* font-size será controlado por [style.font-size] en el template */
+  font-family: 'Poppins', Courier, monospace;
+  font-weight: 600;
+  letter-spacing: clamp(1px, 0.5vw, 4px);
+  margin-bottom: clamp(3px, 0.8vh, 6px);
+  color: #e8f5e8;
+  text-transform: uppercase;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Precio-item ahora usa altura dinámica */
+.precio-item {
+  width: calc(100% - 2vw);
+  /* height será controlado por [style.height] en el template */
+  padding-left: clamp(8px, 2vw, 16px);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0 auto;
+  border-bottom: 2px #fff solid;
+  padding-top: clamp(5px, 1vh, 10px);
+  
+  /* Asegurar que el contenido se mantenga dentro del item */
+  box-sizing: border-box;
+}
+
+/* Media queries actualizados para no sobrescribir los métodos dinámicos */
+.precio-cafe-container {
+    padding-top: 25px;
+    padding-left: 25px;
+    background: #007E40;
+    padding-right: 25px;
+    height: 93.5vh;
+  }
+
+@media (max-width: 400px) {
+  .precio-cafe-container {
+    padding-top: 0px;
+  }
+  
+  /* Los tamaños de fuente ahora son manejados por los métodos dinámicos */
+  /* Remover las reglas !important de font-size */
+  
+  .precio-label {
+    letter-spacing: 1px !important;
+  }
+}
+
+@media (max-width: 300px) {
+  .fecha-container {
+    flex-direction: column;
+    gap: 0.5vh;
+  }
+  
+  /* La altura ahora es manejada por getPrecioItemHeight() */
+}
+
+/* Ajustes adicionales para mejor responsividad */
+@media (max-width: 768px) {
+  .precio-item {
+    padding-left: clamp(5px, 1.5vw, 10px);
+    width: calc(100% - 1vw);
+  }
+  
+  .precios-lista {
+    padding: 0 0.5vw;
+    gap: clamp(2px, 0.5vh, 4px);
+  }
+    .logo{
+  width: 151px;
+  height: 50px;
+}
+}
+
+@media (max-width: 992px) {
+  .precio-cambio {
+    font-size: clamp(0.6rem, 1.2vw, 0.8rem);
+    top: clamp(4px, 1vh, 8px);
+    right: clamp(4px, 1vw, 8px);
+  }
+  .logo{
+  width: 251px;
+  height: 80px;
+}
+ .precio-cafe-container{
+    padding-top: 25px;
+    padding-left: 25px;
+    background: #007E40;
+    padding-right: 25px;
+    height: 70vh;
+}
+}
+
+/* Asegurar que los elementos de carga y sin datos también sean responsive */
+.sin-datos-text {
+  font-size: clamp(0.8rem, 1.8vw, 1rem);
+}
+
+.loading-precios p {
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  margin-top: 1vh;
+}

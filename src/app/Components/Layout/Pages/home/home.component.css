@@ -1,0 +1,302 @@
+/* Layout principal */
+.home-container {
+  margin: 0;
+  padding: 0;
+  background-image: url('https://astr.astridprietoarquitecta.com/white.jpg');
+  background-size: cover;        /* Ocupa todo el contenedor */
+  background-position: center;   /* Centra la imagen */
+  background-repeat: no-repeat;  /* No repite la imagen */
+  height: 100vh;                 /* Altura de la ventana */
+  width: 100vw; 
+  display: flex;
+}
+.municipio{
+  padding-top: 80px;padding-left: 20px;  font-size: 20px;font-weight: 500;letter-spacing: 1px;
+}
+.valueMunicipality{
+  font-size: 25px;padding-left: 20px;  font-weight: 700; text-transform: uppercase;
+}
+.hora{
+  font-size: 20px;padding-left: 20px;  font-weight: 500;letter-spacing: 1px;
+}
+.horaValue{
+  font-size: 25px;padding-left: 20px;  font-weight: 700; text-transform: lowercase;
+}
+.main-layout {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  gap: 0.5%; /* Gap más pequeño para mejor control */
+}
+
+/* Columna Izquierda (27.19%) */
+.left-column {
+  flex: 0 0 27%; /* Reducido ligeramente para compensar el gap */
+  display: flex;
+  flex-direction: column;
+  padding-top: 20px;
+  padding-left: 25px;
+  padding-right: 0.78%;
+}
+
+.principales-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.principales-avatar {
+  background-color: #2196f3;
+  color: white;
+}
+
+.principales-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px !important;
+}
+
+/* Columna Central (tamaño fijo) */
+.center-column {
+  flex: 0 0 54%; /* Tamaño fijo basado en porcentaje */
+  height: 100vh;
+  max-height: 860px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.rotating-panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.rotation-controls {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.rotation-progress {
+  margin-bottom: 16px;
+}
+
+.rotating-content {
+  flex: 1;
+  padding: 16px !important;
+  overflow-y: auto;
+}
+
+.component-container {
+  height: 100%;
+  width: 100%;
+}
+
+.category-wrapper {
+  height: 100%;
+  width: 100%;
+  padding: 16px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+/* Temas por categoría */
+.levante-theme { background: linear-gradient(135deg, #fce4ec, #f8bbd9); }
+.menores-theme { background: linear-gradient(135deg, #e8f5e8, #c8e6c9); }
+.mezclas-theme { background: linear-gradient(135deg, #e1f5fe, #b3e5fc); }
+.simples-theme { background: linear-gradient(135deg, #fff8e1, #fff176); }
+.enmiendas-theme { background: linear-gradient(135deg, #f3e5f5, #e1bee7); }
+.platano-theme { background: linear-gradient(135deg, #fffde7, #f9fbe7); }
+.complejos-theme { background: linear-gradient(135deg, #fff3e0, #ffcc02); }
+.default-theme { background: linear-gradient(135deg, #fafafa, #e0e0e0); }
+
+.panel-actions {
+  justify-content: center;
+  padding: 16px;
+}
+
+/* Columna Derecha - Ocupa el espacio restante */
+.right-column {
+  flex: 1; /* Ocupa automáticamente el espacio restante */
+  min-width: 150px; /* Ancho mínimo para evitar que se vuelva demasiado estrecha */
+  max-width: 300px; /* Ancho máximo para evitar que se vuelva demasiado ancha */
+  height: 100vh;
+  max-height: 880px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sidebar-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-avatar {
+  background-color: #ff9800;
+  color: white;
+}
+
+.sidebar-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px !important;
+}
+
+.imagenes {
+  width: 200px;
+}
+.item{
+  display: flex
+;
+    flex-direction: column;
+}
+/* Responsive Design mejorado */
+@media (max-width: 1600px) {
+  .right-column {
+    min-width: 120px;
+    max-width: 250px;
+  }
+  .municipio{font-size: 15px;font-weight: 500;letter-spacing: 1px;
+}
+.valueMunicipality{
+  font-size:15px;font-weight: 700; text-transform: uppercase;
+}
+.hora{
+  font-size: 15px; font-weight: 500;letter-spacing: 1px;
+}
+.horaValue{
+  font-size: 15px; font-weight: 700; text-transform: lowercase;
+}
+}
+
+@media (max-width: 1400px) {
+  .left-column {
+    flex: 0 0 30%;
+  }
+  
+  .center-column {
+    flex: 0 0 50%;
+  }
+  
+  .right-column {
+    flex: 1;
+    min-width: 100px;
+    max-width: 200px;
+  }
+  
+  .imagenes {
+    width: 120px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .left-column {
+    flex: 0 0 35%;
+  }
+  
+  .center-column {
+    flex: 0 0 40%;
+  }
+  
+  .right-column {
+        flex: 1;
+        min-width: 80px;
+        max-width: 150px;
+        display: flex;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: flex-end;
+        align-items: center;
+  }
+  
+  .imagenes {
+    width: 150px;
+    padding-bottom: 70px;
+  }
+}
+
+@media (max-width: 992px) {
+  .item{
+  display: flex
+;
+    flex-direction: column;
+}
+  .main-layout {
+    /*
+        display
+: flex
+;
+    height: 100%;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;*/
+    display: flex
+;
+        height: 100%;
+        flex-direction: column;
+        justify-content: space-around;
+        align-items: center;
+  }
+  
+  .left-column {
+    flex: none !important;
+    width: 100% !important;
+  }
+
+  .center-column{
+    width: 90% !important;
+  }
+  .right-column{
+          width: 100% !important;
+        display: flex
+;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        align-items: center;
+
+  }
+  .imagenes {
+    width: 50px;
+  }
+}
+
+@media (max-width: 768px) {
+  .home-container {
+    padding: 8px;
+  }
+  
+  .main-layout {
+    gap: 4px;
+  }
+  
+  .rotation-controls {
+    flex-wrap: wrap;
+  }
+  
+  .left-column, .center-column, .right-column {
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 768px) {
+  .home-container {
+    padding: 8px;
+  }
+  
+  .main-layout {
+    display: flex
+;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .rotation-controls {
+    flex-wrap: wrap;
+  }
+  
+}
