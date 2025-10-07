@@ -5,5 +5,7 @@ export interface Factory {
     description: string,
     idPaypad: number,
     dateCreated: string,
-    idCategory: number
+    idCategory: number,
+    isEmpty?: boolean; // Propiedad opcional para filas vacías
+
 }

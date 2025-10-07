@@ -1,4 +1,4 @@
 export const environment = {
     production: false,
-    endpoint:"http://localhost:5237/api/"
+    endpoint:"https://coffee.somee.com/api/"
 };

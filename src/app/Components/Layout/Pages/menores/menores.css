@@ -1,0 +1,242 @@
+
+/* Contenedor principal de la tabla - debe estar contenido */
+.table-wrapper {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.table-container {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/* Tabla responsive */
+.factory-table {
+  width: 100%;
+  max-width: 100%; /* Nunca exceder el ancho del contenedor */
+  table-layout: fixed; /* Importante para control de columnas */
+  border-collapse: collapse;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.factory-table thead {
+  width: 100%;
+}
+
+.factory-table tbody {
+  width: 100%;
+}
+
+/* Control estricto de anchos de columnas */
+.factory-table th:first-child,
+.factory-table td:first-child {
+  width: 60%; /* Columna PRODUCTO */
+  max-width: 60%;
+  min-width: 0; /* Permite que se comprima si es necesario */
+}
+
+.factory-table th:last-child,
+.factory-table td:last-child {
+  width: 40%; /* Columna VALOR */
+  max-width: 40%;
+  min-width: 0; /* Permite que se comprima si es necesario */
+}
+
+/* Headers responsive */
+.factory-table th {
+  padding: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.factory-table th:first-child {
+  /*padding-left: clamp(15px, 3vw, 30px); */
+}
+
+.factory-table th:last-child p {
+  padding-left: 0 !important;
+  text-align: left;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Filas de la tabla */
+.factory-row {
+  width: 100%;
+  height: clamp(60px, 8vh, 75px); /* Altura responsive */
+  max-height: clamp(60px, 8vh, 75px);
+  min-height: clamp(60px, 8vh, 75px);
+  box-sizing: border-box;
+}
+
+.factory-row td {
+  padding: 0;
+  vertical-align: middle;
+  box-sizing: border-box;
+  overflow: hidden;
+  height: clamp(60px, 8vh, 75px);
+  max-height: clamp(60px, 8vh, 75px);
+  min-height: clamp(60px, 8vh, 75px);
+}
+
+/* Estilos para las celdas de contenido */
+.description-cell,
+.value-cell {
+  height: clamp(60px, 8vh, 75px) !important;
+  max-height: clamp(60px, 8vh, 75px) !important;
+  min-height: clamp(60px, 8vh, 75px) !important;
+  margin: 0 !important;
+  /*padding: 0 clamp(15px, 2.5vw, 25px) !important;*/
+  border-bottom: 2px solid #676B6D;
+  
+  /* Centrado vertical del texto */
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  
+  /* Control estricto de overflow */
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  
+  /* Altura de línea para centrado vertical perfecto */
+  line-height: 1 !important;
+  
+  /* Asegurar que no se salga del contenedor */
+  box-sizing: border-box !important;
+  word-break: break-all;
+}
+
+/* Ajuste específico para celdas de valores */
+.value-cell {
+  /*padding-right: clamp(20px, 4vw, 40px) !important;*/
+  color: black !important;
+}
+
+/* Input de edición completamente contenido */
+.edit-input {
+  height: clamp(60px, 8vh, 75px) !important;
+  max-height: clamp(60px, 8vh, 75px) !important;
+  min-height: clamp(60px, 8vh, 75px) !important;
+  border: none !important;
+  outline: none !important;
+  padding: 0 clamp(15px, 2.5vw, 25px) !important;
+  background-color: #f5f5f5 !important;
+  border-bottom: 2px solid #676B6D !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Filas vacías */
+.factory-row.empty-row {
+  height: clamp(60px, 8vh, 75px) !important;
+  max-height: clamp(60px, 8vh, 75px) !important;
+  min-height: clamp(60px, 8vh, 75px) !important;
+}
+
+.factory-row.empty-row td {
+  height: clamp(60px, 8vh, 75px) !important;
+  border-bottom: 2px solid #676B6D;
+}
+
+.factory-row.empty-row td p {
+  height: clamp(60px, 8vh, 75px) !important;
+  border-bottom: none !important;
+}
+
+/* Media queries para ajustes finos */
+
+
+@media (max-width: 1400px) {
+  .description-cell,
+  .value-cell {
+    padding: 0 clamp(12px, 2vw, 20px) !important;
+  }
+  
+  .value-cell {
+    padding-right: clamp(15px, 3vw, 30px) !important;
+  }
+  
+  .edit-input {
+    padding: 0 clamp(12px, 2vw, 20px) !important;
+  }
+  
+  .factory-table th:first-child {
+    padding-left: clamp(10px, 2vw, 20px);
+  }
+}
+
+@media (max-width: 1200px) {
+  .description-cell,
+  .value-cell {
+    padding: 0 clamp(10px, 1.5vw, 15px) !important;
+  }
+  
+  .value-cell {
+  }
+  
+  .edit-input {
+    padding: 0 clamp(10px, 1.5vw, 15px) !important;
+  }
+}
+
+@media (max-width: 992px) {
+  /* En pantallas móviles, ajustar distribución de columnas */
+  .factory-table th:first-child,
+  .factory-table td:first-child {
+    width: 50%;
+    max-width: 50%;
+  }
+  
+  .factory-table th:last-child,
+  .factory-table td:last-child {
+    width: 50%;
+    max-width: 50%;
+  }
+  
+  .factory-row {
+    height: clamp(50px, 6vh, 60px) !important;
+    max-height: clamp(50px, 6vh, 60px) !important;
+    min-height: clamp(50px, 6vh, 60px) !important;
+  }
+  
+  .factory-row td,
+  .description-cell,
+  .value-cell,
+  .edit-input {
+    height: clamp(50px, 6vh, 60px) !important;
+    max-height: clamp(50px, 6vh, 60px) !important;
+    min-height: clamp(50px, 6vh, 60px) !important;
+  }
+ 
+}
+
+@media (max-width: 768px) {
+  .description-cell,
+  .value-cell {
+    padding: 0 clamp(8px, 1vw, 12px) !important;
+  }
+  
+  .value-cell {
+    padding-right: clamp(10px, 1.5vw, 15px) !important;
+  }
+  
+  .edit-input {
+    padding: 0 clamp(8px, 1vw, 12px) !important;
+  }
+  
+  .factory-table th:first-child {
+    padding-left: clamp(8px, 1vw, 12px);
+  }
+}

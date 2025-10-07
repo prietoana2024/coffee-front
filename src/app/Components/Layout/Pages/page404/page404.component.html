@@ -1,1 +1,157 @@
-<p>page404 works!</p>
+<div class="container">
+  <h2>Gestión de Categorías y Factories</h2>
+  
+  <!-- Debug info -->
+  <div class="debug-info">
+    <p>Productos length: {{productos.length}}</p>
+    <p>CategoryForms length: {{categoryForms.length}}</p>
+    <p>Productos: {{productos | json}}</p>
+  </div>
+  
+  @if (productos.length === 0) {
+    <div class="loading">
+      <p>Cargando categorías...</p>
+    </div>
+  } @else {
+    <div class="success-message">
+      <p>✅ Categorías cargadas: {{productos.length}}</p>
+    </div>
+    
+    <!-- Primero probemos sin stepper -->
+    <div class="simple-list">
+      @for(producto of productos; track producto.id) {
+        <div class="category-item">
+          <h3>{{producto.description}}</h3>
+          <p>ID: {{producto.id}}</p>
+        </div>
+      }
+    </div>
+    
+    <!-- Ahora el stepper -->
+    @if (categoryForms.length > 0) {
+      <mat-stepper orientation="vertical" linear="false" (selectionChange)="onStepChange($event)">
+        @for(categoryForm of categoryForms; track categoryForm.get('categoryId')?.value; let i = $index) {
+          <mat-step [stepControl]="categoryForm" [editable]="true">
+            
+            <!-- Label del Step -->
+            <ng-template matStepLabel>
+              <strong>{{categoryForm.get('categoryName')?.value}}</strong>
+              <span class="factory-count">
+                ({{getFactoriesFormArray(i).length}} factories)
+              </span>
+            </ng-template>
+            
+            <!-- Contenido del Step -->
+            <ng-template matStepContent>
+              <form [formGroup]="categoryForm" class="category-form">
+                
+                <!-- Información de la Categoría -->
+                <mat-card class="category-info">
+                  <mat-card-header>
+                    <mat-card-title>{{categoryForm.get('categoryName')?.value}}</mat-card-title>
+                    <mat-card-subtitle>ID: {{categoryForm.get('categoryId')?.value}}</mat-card-subtitle>
+                  </mat-card-header>
+                </mat-card>
+
+                <!-- Factories de la Categoría -->
+                <div class="factories-section">
+                  <div class="section-header">
+                    <h3>Factories</h3>
+                    <button 
+                      mat-raised-button 
+                      color="primary" 
+                      type="button"
+                      (click)="agregarFactory(i)">
+                      <mat-icon>add</mat-icon>
+                      Agregar Factory
+                    </button>
+                  </div>
+
+                  <div formArrayName="factories" class="factories-grid">
+                    @for(factoryForm of getFactoriesFormArray(i).controls; track factoryForm.get('id')?.value; let j = $index) {
+                      <mat-card class="factory-card" [formGroupName]="j">
+                        <mat-card-header>
+                          <mat-card-title class="factory-title">
+                            <mat-form-field appearance="outline">
+                              <mat-label>Nombre Factory</mat-label>
+                              <input matInput formControlName="name" placeholder="Nombre de la factory">
+                            </mat-form-field>
+                            
+                            <button 
+                              mat-icon-button 
+                              color="warn" 
+                              type="button"
+                              (click)="eliminarFactory(i, j)"
+                              class="delete-button">
+                              <mat-icon>delete</mat-icon>
+                            </button>
+                          </mat-card-title>
+                        </mat-card-header>
+                        
+                        <mat-card-content>
+                          <div class="factory-fields">
+                            <mat-form-field appearance="outline">
+                              <mat-label>Precio</mat-label>
+                              <input 
+                                matInput 
+                                type="number" 
+                                formControlName="price" 
+                                placeholder="0.00">
+                              <span matSuffix>$</span>
+                            </mat-form-field>
+
+                            <mat-form-field appearance="outline" class="full-width">
+                              <mat-label>Descripción</mat-label>
+                              <textarea 
+                                matInput 
+                                formControlName="description" 
+                                rows="3"
+                                placeholder="Descripción de la factory">
+                              </textarea>
+                            </mat-form-field>
+                          </div>
+                        </mat-card-content>
+                      </mat-card>
+                    }
+                    
+                    @if (getFactoriesFormArray(i).length === 0) {
+                      <div class="no-factories">
+                        <p>No hay factories para esta categoría</p>
+                        <button 
+                          mat-raised-button 
+                          color="primary" 
+                          (click)="agregarFactory(i)">
+                          Agregar primera Factory
+                        </button>
+                      </div>
+                    }
+                  </div>
+                </div>
+
+                <!-- Botones de navegación -->
+                <div class="step-buttons">
+                  <button mat-button matStepperPrevious type="button">Anterior</button>
+                  <button mat-button matStepperNext type="button">Siguiente</button>
+                </div>
+              </form>
+            </ng-template>
+          </mat-step>
+        }
+      </mat-stepper>
+    } @else {
+      <p>⚠️ No se pudieron crear los formularios</p>
+    }
+
+    <!-- Botón global para guardar -->
+    <div class="save-section">
+      <button 
+        mat-raised-button 
+        color="accent" 
+        class="save-button"
+        (click)="guardarCambios()">
+        <mat-icon>save</mat-icon>
+        Guardar Todos los Cambios
+      </button>
+    </div>
+  }
+</div>
