@@ -1,0 +1,109 @@
+<div class="home-container">
+  <!-- Loading State -->
+  @if (isLoading) {
+    <div class="loading-overlay">
+      <mat-card class="loading-card">
+        <mat-card-content>
+          <mat-progress-spinner 
+            diameter="50" 
+            mode="indeterminate" 
+            color="primary">
+          </mat-progress-spinner>
+          <p>Cargando categorías...</p>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  }
+  
+  <!-- Error State -->
+  @else if (hasError) {
+    <div class="error-overlay">
+      <mat-card class="error-card">
+        <mat-card-header>
+          <mat-icon mat-card-avatar color="warn">error</mat-icon>
+          <mat-card-title>Error al cargar</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p>{{ errorMessage }}</p>
+        </mat-card-content>
+        <mat-card-actions>
+          <button mat-raised-button color="primary" (click)="retry()">
+            <mat-icon>refresh</mat-icon>
+            Reintentar
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  }
+  
+  <!-- Main Content -->
+  @else {
+    <div class="main-layout">
+      <!-- Columna 1: Lista Principales (30%) -->
+      <div class="left-column">
+          <app-principales></app-principales>
+        <!--
+        <mat-card class="principales-card">
+          <mat-card-header>
+            <div mat-card-avatar class="principales-avatar">
+              <mat-icon>star</mat-icon>
+            </div>
+            <mat-card-title>Principales</mat-card-title>
+            <mat-card-subtitle>{{ principalesData.length }} elementos</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content class="principales-list">
+            <app-principales></app-principales>
+          </mat-card-content>
+        </mat-card>-->
+      </div>
+      
+      <div class="center-column" style="margin-top: 15px;border: #007E40 7px solid;padding: 8px;">
+           
+             <div style="margin-bottom: 10px; justify-content: center;background-color: #007E40; text-align: center;align-content: center;">
+              <p style="font-size:70px;font-weight: 900; color: #fff;">{{ getCurrentCategoryTitle() }}</p>
+             </div>
+            
+              @switch (getCurrentCategoryId()) {
+                @case (2) {
+                   <app-levantes></app-levantes>
+
+                }
+                @case (3) {
+                    <app-menores></app-menores>
+                }
+                @case (4) {
+                    <app-mezclas></app-mezclas>
+                }
+                @case (5) {
+                    <app-simples></app-simples>
+                }
+                @case (6) {
+                    <app-enmiendas></app-enmiendas>
+                }
+                @case (7) {
+                    <app-platano></app-platano>
+                }
+                @case (15) {
+                    <app-complejos></app-complejos>
+                }
+                @default {
+                    <p>Componente no encontrado</p>
+                }
+              }
+      </div> 
+    
+       <div class="right-column" style="margin-top: 20px;">
+        <img class="imagenes" src="https://astr.astridprietoarquitecta.com/logoCoocafisa.png" alt="Logo">
+        <img class="imagenes" src="https://astr.astridprietoarquitecta.com/elplateado.png" alt="Logo">
+        
+        <div class="info-container">
+            <p class="municipio" style="padding-top: -20px;">MUNICIPIO:</p>
+            <p class="municipio-value valueMunicipality">{{ municipality }}</p>
+            <p class="hora-label hora">HORA:</p>
+            <p class="hora-value horaValue">{{ currentTime | date:'hh:mm:ss a' }}</p>
+        </div>
+        </div>
+  
+    </div>
+  }
+</div>

@@ -1,0 +1,385 @@
+/*
+.logo{
+  width: 421px;
+  height: 122px;
+}
+
+.precio-valor {
+  font-weight: 700;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  line-height: 0.9;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fecha-container {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;  }
+
+.fecha-box {
+  border: 3px solid #fff;
+  padding: 12px 10px;
+  font-weight: 700;
+  font-size: 32px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.fecha-box:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.fecha-box.dia {
+  min-width: 50px;
+  color: #fff;
+}
+
+.fecha-box.mes {
+  min-width: 60px; 
+  color: #fff;
+}
+
+.fecha-box.ano {
+  min-width: 70px; 
+  color: #fff;
+}
+.precio-label {
+  font-family: 'Poppins', Courier, monospace;
+  font-weight: 600;
+  letter-spacing: clamp(1px, 0.5vw, 4px);
+  margin-bottom: clamp(3px, 0.8vh, 6px);
+  color: #e8f5e8;
+  text-transform: uppercase;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.precio-item {
+  width: calc(100% - 2vw);
+  padding-left: clamp(8px, 2vw, 16px);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0 auto;
+  border-bottom: 2px #fff solid;
+  padding-top: clamp(5px, 1vh, 10px);
+  
+  box-sizing: border-box;
+}
+.precio-cafe-container {
+  min-height: 100vh;
+  max-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.precios-lista {
+  flex: 1; 
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly; 
+}
+@media (max-width: 400px) {
+  .precio-cafe-container {
+    padding-top: 0px;
+  }
+  
+  .precio-label {
+    letter-spacing: 1px !important;
+  }
+}
+
+@media (max-width: 300px) {
+  .fecha-container {
+    flex-direction: column;
+    gap: 0.5vh;
+  }
+  
+}
+
+@media (max-width: 768px) {
+  .precio-item {
+    padding-left: clamp(5px, 1.5vw, 10px);
+    width: calc(100% - 1vw);
+  }
+  
+  .precios-lista {
+    padding: 0 0.5vw;
+    gap: clamp(2px, 0.5vh, 4px);
+  }
+    .logo{
+  width: 151px;
+  height: 50px;
+}
+}
+
+@media (max-width: 992px) {
+  .precio-cambio {
+    font-size: clamp(0.6rem, 1.2vw, 0.8rem);
+    top: clamp(4px, 1vh, 8px);
+    right: clamp(4px, 1vw, 8px);
+  }
+  .logo{
+  width: 251px;
+  height: 80px;
+}
+ .precio-cafe-container{
+    padding-top: 25px;
+    padding-left: 25px;
+    background: #007E40;
+    padding-right: 25px;
+    height: 70vh;
+}
+}
+
+.sin-datos-text {
+  font-size: clamp(0.8rem, 1.8vw, 1rem);
+}
+
+.loading-precios p {
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  margin-top: 1vh;
+}
+
+
+*/
+
+/* CSS optimizado para ocupar toda la altura en pantallas de 1920px */
+
+.logo {
+  width: 421px;
+  height: 122px;
+}
+
+.precio-cafe-container {
+  padding: 25px;
+  background: #007E40; /* Verde */
+  min-height: 97vh;
+  max-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.cafe-header {
+  flex-shrink: 0; /* No se comprime */
+  margin-bottom: 20px;
+}
+
+.fecha-container {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.fecha-box {
+  border: 3px solid #fff;
+  padding: 12px 10px;
+  font-weight: 700;
+  font-size: 32px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.fecha-box:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.fecha-box.dia {
+  min-width: 50px;
+  color: #fff;
+}
+
+.fecha-box.mes {
+  min-width: 60px;
+  color: #fff;
+}
+
+.fecha-box.ano {
+  min-width: 70px;
+  color: #fff;
+}
+
+/* Lista de precios que ocupa el espacio restante */
+.precios-lista {
+  flex: 1; /* Ocupa todo el espacio disponible */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* Cambio: alineación al inicio */
+  gap: 12px; /* Gap fijo y controlado */
+  overflow-y: auto;
+  padding: 15px 0;
+  max-height: calc(100vh - 250px); /* Límite máximo */
+}
+
+.precio-item {
+  width: calc(100% - 2vw);
+  max-height: 150px; /* LÍMITE MÁXIMO DE ALTURA */
+  min-height: 80px;
+  padding-left: clamp(8px, 2vw, 16px);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin: 0 auto;
+  border-bottom: 2px #fff solid;
+  padding-top: clamp(5px, 1vh, 10px);
+  padding-bottom: clamp(5px, 1vh, 10px);
+  box-sizing: border-box;
+  flex-shrink: 0; /* Mantiene su altura definida */
+}
+
+.precio-label {
+  font-family: 'Poppins', Courier, monospace;
+  font-weight: 600;
+  letter-spacing: clamp(1px, 0.5vw, 4px);
+  margin-bottom: clamp(8px, 1.5vh, 15px);
+  color: #e8f5e8;
+  text-transform: uppercase;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.precio-valor {
+  font-weight: 700;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  line-height: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Estados de carga y sin datos */
+.sin-datos,
+.loading-precios {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+.sin-datos-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.sin-datos-text {
+  font-size: clamp(0.8rem, 1.8vw, 1.2rem);
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-precios p {
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  margin-top: 1vh;
+}
+
+/* Media queries */
+@media (max-width: 992px) {
+  .precio-cafe-container {
+    min-height: auto;
+    max-height: none;
+    height: auto;
+  }
+  
+  .logo {
+    width: 251px;
+    height: 80px;
+  }
+  
+  .precios-lista {
+    gap: 5px;
+  }
+}
+
+@media (max-width: 768px) {
+  .logo {
+    width: 151px;
+    height: 50px;
+  }
+  
+  .precio-item {
+    padding-left: clamp(5px, 1.5vw, 10px);
+    width: calc(100% - 1vw);
+  }
+  
+  .precios-lista {
+    padding: 0 0.5vw;
+    gap: clamp(2px, 0.5vh, 4px);
+  }
+}
+
+@media (max-width: 400px) {
+  .precio-cafe-container {
+    padding-top: 15px;
+  }
+  
+  .precio-label {
+    letter-spacing: 1px !important;
+    margin-bottom: 5px;
+  }
+}
+
+@media (max-width: 300px) {
+  .fecha-container {
+    flex-direction: column;
+    gap: 0.5vh;
+  }
+}
+
+/* Para pantallas muy grandes (1920px+) */
+@media (min-width: 1920px) {
+  .precio-item {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    max-height: 150px; /* Reforzar el límite */
+  }
+  
+  .precio-label {
+    margin-bottom: 10px;
+  }
+  
+  .precios-lista {
+    gap: 12px;
+    padding: 20px 0;
+    max-height: calc(100vh - 280px); /* Ajustado para evitar overflow */
+  }
+}

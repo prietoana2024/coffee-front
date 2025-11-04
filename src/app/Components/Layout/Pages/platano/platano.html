@@ -1,0 +1,55 @@
+<div style="padding: 10px;border: #C3CF3E 15px solid;background: #fff;height: 955px;">
+  <div *ngIf="hasFactories" class="table-wrapper">
+  <div class="table-container">
+    <table class="factory-table">
+      <thead>
+        <tr style="padding: 0;">
+          <th [style.font-size]="getHeaderFontSize()" 
+              style="text-align: left;color: #676B6D;letter-spacing: 2px;">
+            PRODUCTO
+          </th>
+          <th [style.font-size]="getHeaderFontSize()" 
+              style="text-align: left; color: #676B6D;letter-spacing: 2px;">
+            <p style="margin: 0;">VALOR</p>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let factory of displayFactorys; trackBy: trackByFn" 
+            class="factory-row"
+            [class.empty-row]="factory.isEmpty" style="min-height: 120px;background-color: #fff;">
+          <td style="padding: 0;">
+            <input *ngIf="editingId === factory.id && !factory.isEmpty; else descriptionDisplay"
+                   type="text"
+                   [(ngModel)]="editForm.description"
+                   class="edit-input"
+                   [style.font-size]="getDescriptionFontSize('')"
+                   placeholder="Ingrese descripción">
+            <ng-template #descriptionDisplay>
+              <p [style.font-size]="factory.isEmpty ? getDescriptionFontSize('') : getDescriptionFontSize(factory.description || '')" 
+                 class="description-cell" style="font-weight: 600;text-transform: uppercase;letter-spacing: 2px;">
+                {{ factory.isEmpty ? '' : (factory.description || 'Sin descripción') }}
+              </p>
+            </ng-template>
+          </td>
+          <td style="width: 40%; text-align: left; padding: 0; border-left: 1px solid #676B6D;">
+            <input *ngIf="editingId === factory.id && !factory.isEmpty; else valueDisplay"
+                   type="number"
+                   [(ngModel)]="editForm.value"
+                   class="edit-input"
+                   [style.font-size]="getValueFontSize()"
+                   placeholder="0.00"
+                   step="0.01">
+            <ng-template #valueDisplay>
+              <p [style.font-size]="getValueFontSize()" 
+                 class="value-cell" style="font-weight: 600;letter-spacing: 2px;">
+                {{ factory.isEmpty ? '' : '$' + formatCurrencyAlt(factory.value) }}
+              </p>
+            </ng-template>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+</div>

@@ -1,0 +1,17 @@
+/*.main-layout {
+  width: 85%;
+  max-width: 1920px;
+  height: 786px;
+  display: flex;
+  justify-content: space-around;
+}
+*/
+.main-layout {
+  width: 100%;
+  /*max-width: 1920px;*/
+  height: 100vh; /* Usa viewport height para adaptarse a la pantalla */
+  margin: 0 0;
+  display: flex;
+  justify-content: center;
+  overflow: hidden; /* Evita scroll innecesario */
+}

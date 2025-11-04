@@ -1,0 +1,65 @@
+ 
+ <div class="home-container">
+  
+    <div class="main-layout">
+      <div class="left-column">
+          <app-principales></app-principales>
+      </div>
+      
+    <div class="center-column" style="margin-top:20px; border:#007E40 7px solid; padding:8px;">
+    <div style="display:flex; justify-content:center; color:#007E40; text-align:center; align-items:center; margin-bottom:10px;">
+        <div class="media-title">{{ currentMedia?.name }}</div>
+    </div>
+    <div class="media-display">
+        <ng-container *ngIf="currentMedia as media">
+        <ng-container *ngIf="media.type === 'image'; else videoTpl">
+            <div class="image-container">
+            <img [src]="media.src" [alt]="media.name" class="current-image"
+                (load)="onImageLoaded()" (error)="onMediaError()">
+            </div>
+        </ng-container>
+        <ng-template #videoTpl>
+            <div class="video-container">
+         <video #videoElement
+            [src]="media.src"
+            class="current-video"
+            autoplay
+            muted
+            playsinline
+            preload="auto"
+            [volume]="0"
+            webkit-playsinline="true"
+            (loadeddata)="onVideoLoaded(videoElement)"
+            (canplay)="onVideoCanPlay(videoElement)"
+            (canplaythrough)="onVideoCanPlay(videoElement)"
+            (ended)="onVideoEnded()"
+            (error)="onMediaError()">
+        Tu navegador no soporta el elemento video.
+        </video>
+            <div class="video-controls" *ngIf="showVideoControls">
+                <button mat-icon-button (click)="toggleVideoMute(videoElement)">
+                <mat-icon>{{ isVideoMuted ? 'volume_off' : 'volume_up' }}</mat-icon>
+                </button>
+                <span class="video-time">{{ formatTime(currentVideoTime) }} / {{ formatTime(videoDuration) }}</span>
+            </div>
+            </div>
+        </ng-template>
+        </ng-container>
+    </div>
+</div>
+
+        <div class="right-column" style="margin-top: 20px;">
+        <img class="imagenes" src="https://astr.astridprietoarquitecta.com/logoCoocafisa.png" alt="Logo">
+        <img class="imagenes" src="https://astr.astridprietoarquitecta.com/elplateado.png" alt="Logo">
+        
+        <div class="info-container">
+            <p class="municipio" style="padding-top: -20px;color:#000;">MUNICIPIO:</p>
+            <p class="municipio-value valueMunicipality" style="color:#000;">{{ municipality }}</p>
+            <p class="hora-label hora"style="color:#000;">HORA:</p>
+            <p class="hora-value horaValue"style="color:#000;">{{ currentTime | date:'hh:mm:ss a' }}</p>
+        </div>
+        </div>
+
+        
+    </div>
+</div>
